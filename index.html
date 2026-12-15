@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dokuz Can • İstanbul</title>
+<style>
+/*fonts*/
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--ink:#0a2226;--ivory:#fff4dc;--gold:#ffc579;--glass:#07191dec;--line:#ffe8bf40;--safe:clamp(16px,3vw,52px)}
+body{margin:0;color:var(--ivory);background:#07191d;font:600 15px Sans,Arial;overflow:hidden;touch-action:none}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--gold)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:none;border:0;padding:10px 0;transition:color .2s,transform .2s,background .2s}
+button:hover{color:var(--gold);transform:translateY(-2px)}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+svg{width:1.4em;height:1.4em;flex:none;vertical-align:middle}
+.screen,#world,#touch,#veil{position:fixed;inset:0;width:100%;height:100%}
+#world{outline:none;cursor:grab}#world:active{cursor:grabbing}
+#title{background:#081b20 url('TITLE_IMG') 62% 48%/cover;isolation:isolate}
+#title:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03151882,transparent 65%),linear-gradient(0deg,#061318bd,transparent 22%);z-index:-1}
+#dust{position:absolute;inset:0;pointer-events:none;z-index:-1}
+#dust i{position:absolute;border-radius:50%;background:#ffd396;box-shadow:0 0 6px #ffa243;animation:drift 9s linear infinite;opacity:0}
+@keyframes drift{0%{transform:translate(0,30px)}40%{opacity:.62}100%{transform:translate(70px,-120px);opacity:0}}
+.cover{position:absolute;top:48%;left:8%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start}
+.eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.27em;text-transform:uppercase;color:var(--gold);font:800 11px Sans}
+.brand{font-size:clamp(10px,1vw,16px);letter-spacing:.54em;gap:18px;margin-left:5px}
+.brand:before,.brand:after{content:"";width:3em;height:1px;background:linear-gradient(90deg,transparent,#ffce8a)}
+.brand:after{transform:rotate(180deg)}
+h1,h2,h3,p{margin:0;font-weight:600}h1,h2,h3{font-family:Story,Georgia,serif}
+h1{font-size:min(13vw,21vh);line-height:.73;letter-spacing:-.065em;margin:3.6vh 0 6vh -.038em;text-shadow:0px 4px 35px #0005}
+h1 em{display:block;margin-left:.45em;color:#ffd296;font-size:1.08em;letter-spacing:-.055em}
+.primary{background:#ffda9f;color:#112527;border:1px solid #ffe3b9;font-weight:800;min-width:228px;justify-content:space-between;gap:28px;padding:16px 25px;border-radius:5px;box-shadow:0 6px 26px #0002}
+.primary:hover{background:#ffedce;color:#091719}.primary svg:last-child{margin-left:auto}
+#start{font-size:clamp(14px,1.12vw,19px);min-width:clamp(230px,19vw,300px)}
+.menu{display:flex;align-items:center;gap:26px;margin:16px 0 0 2px;font-size:14px}.menu button{gap:8px}
+footer{position:absolute;left:var(--safe);right:var(--safe);bottom:4%;display:flex;align-items:center;justify-content:space-between}
+.right{display:flex;align-items:center;gap:11px}.round{width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--line);background:#10202288;backdrop-filter:blur(8px)}
+#load{font-size:12px;letter-spacing:.07em;color:#f6e4cb;display:flex;align-items:center;gap:12px}
+#load b{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#hud{pointer-events:none;background:radial-gradient(ellipse at center,transparent 54%,#100b132e),linear-gradient(180deg,#05141970,transparent 20%,transparent 77%,#06121766);text-shadow:0 2px 5px #0009}
+#hud button,#touch{pointer-events:auto}
+#quest{position:absolute;top:var(--safe);left:var(--safe);max-width:min(50vw,450px);background:linear-gradient(90deg,#091b1fe6,#091b1fa3 85%,transparent);padding:15px 40px 16px 19px;border-left:2px solid var(--gold);border-radius:2px}
+#quest .eyebrow{letter-spacing:.19em;font-size:10px}#goal{font-size:clamp(14px,1.15vw,18px);margin-top:6px;line-height:1.4}
+#timer{color:var(--gold);margin-top:4px;font-variant-numeric:tabular-nums}
+#top{position:absolute;right:var(--safe);top:var(--safe);display:flex;align-items:center;gap:12px;font-size:13px}
+.chip{display:inline-flex;gap:9px;align-items:center;padding:9px 15px;background:#081b20bf;border:1px solid #fff2;border-radius:30px;backdrop-filter:blur(10px)}
+#loc{position:absolute;left:50%;top:6%;transform:translateX(-50%);font:600 clamp(24px,4vw,56px) Story;text-align:center;transition:opacity 1s;white-space:nowrap}
+#nav{position:absolute;bottom:var(--safe);left:var(--safe);display:flex;align-items:center;flex-direction:column;gap:9px;font-size:12px}
+#mini{width:clamp(112px,12vw,174px);border-radius:50%;box-shadow:0px 4px 23px #0004;cursor:pointer;pointer-events:auto;border:1px solid #ffeece77}
+#pin{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);font-size:12px;color:white;font-weight:800;filter:drop-shadow(0 1px 3px #000a)}
+#pin svg{width:34px;height:34px}#distance{background:#0a1719bb;border-radius:10px;padding:2px 7px;margin-top:3px}
+#prompt,#caption,#note,#tips,#photoInfo{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#prompt{bottom:24%;font-size:16px;white-space:nowrap;background:var(--ivory);color:var(--ink);text-shadow:none;border-radius:6px;font-weight:800;box-shadow:0 3px 12px #0002;padding:11px 20px;pointer-events:auto;cursor:pointer}
+kbd{display:inline-block;font:800 12px Sans;text-align:center;min-width:24px;padding:3px 6px;border:1px solid #ffffff80;background:#09191d80;color:white;border-radius:5px;margin-right:6px}#prompt kbd{background:var(--ink);color:var(--ivory)}
+#caption{bottom:10%;background:#07171bee;border-radius:6px;max-width:620px;width:max-content;padding:14px 24px;max-width:min(60%,650px);line-height:1.6;font-size:16px}#caption b{color:var(--gold);margin-right:9px}
+#note{top:23%;width:max-content;max-width:85%;font-size:14px}
+#tips{bottom:3.8%;white-space:nowrap;display:flex;gap:18px;font-size:12px}
+#veil{z-index:4;background:#021013;pointer-events:none;transition:opacity .5s;opacity:0}
+#modal{z-index:3;display:grid;place-items:center;background:#041216a8;backdrop-filter:blur(12px)}
+.panel{padding:clamp(22px,4vw,50px);position:relative;width:min(530px,93%);max-height:93dvh;overflow:auto;background:linear-gradient(145deg,#142f32,#08191e);border:1px solid #ffe6c62e;box-shadow:0 22px 65px #0005;border-radius:15px;scrollbar-color:#896e4d transparent}
+.panel.wide{width:min(980px,94%)}#close{position:absolute;top:16px;right:16px;width:36px;height:36px}
+h2{font-size:clamp(38px,4.3vw,64px);letter-spacing:-.035em;line-height:1;margin:14px 0 22px}h3{font-size:30px;line-height:1;margin:8px 0 14px}
+.panel p{line-height:1.65;color:#e1dbca;font-size:14px;margin:10px 0 18px}
+.panel button:not(.round){width:100%;padding:13px 18px;justify-content:flex-start;margin:3px 0}
+.panel button:not(.round,.primary){border-bottom:1px solid #ffffff19}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid #ffffff1f;font-size:14px}
+.row span:last-child{text-align:right;color:var(--gold)}
+select{font:inherit;padding:6px;background:#192f33;color:var(--gold);border:1px solid #fff4;border-radius:6px}
+input{max-width:38%}
+.columns{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+#map{width:100%;background:#10282e;display:block;border:1px solid #fff2;border-radius:8px;cursor:crosshair}
+#book{max-height:52vh;overflow:auto;padding-right:12px}
+#book p{font-size:14px}#book .eyebrow{margin-top:16px}
+#photoInfo{bottom:4%;white-space:nowrap}
+#touch{display:none;pointer-events:none}
+#touch>*{pointer-events:auto;position:absolute}
+#stick{bottom:24px;left:36px;width:114px;height:114px;border:1px solid #fff7;background:#07191d55;border-radius:50%}
+#stick i{display:block;height:46px;width:46px;margin:33px;border-radius:50%;background:#fff8}
+#touch button{border:1px solid #fff5;border-radius:40px;background:#0a2226b8;font-size:13px;padding:13px}
+@media(max-width:760px),(max-height:590px){#quest{padding:9px 18px 9px 12px}#goal{font-size:13px}#top{gap:6px}.round{width:35px;height:35px}#loc{top:26%;font-size:25px}#tips{display:none}#caption{font-size:13px;padding:9px 14px;bottom:14%}#note{top:20%;font-size:12px}#prompt{font-size:13px;bottom:33%}.columns{display:block}#book{max-height:none}.menu{margin-top:4px}.primary{padding:10px 15px}footer{bottom:2%}}
+@media(max-aspect-ratio:4/5){#title{background-position:73% 50%}#title:before{background:linear-gradient(0deg,#04161af5,transparent 72%)}.cover{top:auto;bottom:14%;left:7%;transform:none}h1{font-size:21vw;margin:22px 0 30px}#caption{max-width:90%;bottom:23%}#prompt{bottom:38%}#top{flex-wrap:wrap;justify-content:end;max-width:40%}.chip{font-size:12px}#quest{max-width:54%}#photoInfo{white-space:normal;width:90%}}
+@media(pointer:coarse) and (max-aspect-ratio:4/5){#hud #nav{top:12.5%}#loc{top:30%}#caption{bottom:22%}}
+@media(pointer:coarse){#touch{display:block}#tips{display:none}#nav{bottom:auto;top:26%;left:10px}#mini{width:80px}#nav span{display:none}}
+@media(pointer:coarse) and (max-height:480px){#hud #nav{top:27%}#mini{width:62px}#stick{bottom:12px;left:16px}#caption{bottom:8%;max-width:50%}#prompt{bottom:34%}#tips{display:none}}
+</style></head>
+<body>
+<canvas id="world" tabindex="-1"></canvas>
+<div id="hud" class="screen" hidden>
+<div id="quest"><div id="chapter" class="eyebrow"></div><div id="goal"></div><div id="timer" hidden></div></div>
+<div id="top"><div class="chip" id="stats"></div><button class="round" id="journal" title="Harita ve günlük (M)"></button><button class="round" id="pause" title="Duraklat (Esc)"></button></div>
+<div id="loc"></div><div id="nav"><canvas id="mini" width="320" height="320"></canvas><span id="district"></span></div>
+<div id="pin"><svg viewBox="0 0 40 40"><path fill="#152128b3" stroke="#ffda8d" stroke-width="1.8" d="M20 2L34 20 20 38 6 20Z"/><path fill="#ffda8d" d="M20 11L26 20 20 29 14 20Z"/></svg><span id="distance"></span></div>
+<div id="tips"><span><kbd>WASD</kbd>Yürü</span><span><kbd>Shift</kbd>Koş</span><span><kbd>Boşluk</kbd>Zıpla</span><span><kbd>Q</kbd>Koku al</span><span><kbd>F</kbd>Miyavla</span><span><kbd>M</kbd>Harita</span></div>
+<div id="prompt" hidden></div><div id="caption" hidden></div><div id="note" class="chip" hidden></div>
+<div id="touch"><div id="stick"><i></i></div><button data-key="Space" style="bottom:36px;right:26px;width:73px;height:73px">Zıpla</button><button data-key="KeyF" style="bottom:122px;right:28px">Miyav</button><button data-key="KeyQ" style="bottom:44px;right:112px">Koku</button><button data-key="KeyC" style="bottom:104px;right:104px">Sessiz</button></div>
+</div>
+<div id="photoInfo" class="chip" hidden></div>
+<div id="title" class="screen">
+<div id="dust"></div><main class="cover"><div class="brand eyebrow">İSTANBUL</div><h1>Dokuz <em>Can</em></h1>
+<button id="start" class="primary">Maceraya başla</button>
+<div class="menu"><button class="controls">Kontroller</button><button class="settings">Ayarlar</button></div></main>
+<footer><div id="load"><b></b> İstanbul uyanıyor…</div><div class="right"><button id="sound" class="round" title="Ses"></button><button id="full" class="round" title="Tam ekran"></button></div></footer></div>
+<div id="modal" class="screen" hidden><section class="panel"><button id="close" class="round" title="Kapat">✕</button><div id="body"></div></section></div>
+<div id="veil"></div>
+<script>window.onerror=function(m,s,l,c){document.getElementById("load").innerText=m+" ("+l+")"};/*code*/</script>
+</body></html>
