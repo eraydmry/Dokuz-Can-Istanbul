@@ -1,5 +1,7 @@
 # Dokuz Can · İstanbul
 
+[![Play Now](https://img.shields.io/badge/🎮_PLAY_NOW-Play_in_Browser-success?style=for-the-badge)](https://eraydmry.github.io/dokuz-can-istanbul/)
+
 Karaköy’de akşam oluyor. İstavrit kasaları boş, son vapurun düdüğü duyuluyor. Balıkçı Nuri bugün Pati’yi çağırmadı. Onu en son gören beyaz kedinin adı Martı.
 
 ![Karaköy sokaklarından bir oyun görüntüsü](docs/Karakoy.jpg)
